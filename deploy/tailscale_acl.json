@@ -1,0 +1,53 @@
+{
+  "tagOwners": {
+    "tag:muse": [
+      "autogroup:admin"
+    ],
+    "tag:win-pc": [
+      "autogroup:admin"
+    ]
+  },
+  "grants": [
+    {
+      "src": [
+        "tag:muse"
+      ],
+      "dst": [
+        "tag:win-pc"
+      ],
+      "ip": [
+        "tcp:18765"
+      ]
+    },
+    {
+      "src": [
+        "autogroup:member"
+      ],
+      "dst": [
+        "tag:win-pc"
+      ],
+      "ip": [
+        "*"
+      ]
+    }
+  ],
+  "autoApprovers": {},
+  "nodeAttrs": [],
+  "ssh": [],
+  "tests": [
+    {
+      "src": "tag:muse",
+      "accept": [
+        "tag:win-pc:18765"
+      ],
+      "deny": [
+        "tag:win-pc:22",
+        "tag:win-pc:80",
+        "tag:win-pc:443",
+        "tag:win-pc:445",
+        "tag:win-pc:3389",
+        "tag:win-pc:7897"
+      ]
+    }
+  ]
+}

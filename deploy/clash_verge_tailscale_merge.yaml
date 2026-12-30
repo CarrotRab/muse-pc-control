@@ -1,0 +1,44 @@
+# ==============================================================================
+# Clash Verge Rev 2.6+ (Mihomo 内核) × Tailscale 和平共存 全局扩展配置 (Merge)
+# ==============================================================================
+# 适用场景:
+#   - 配置目录: %APPDATA%\io.github.clash-verge-rev.clash-verge-rev\
+#   - 全局 Merge 文件: %APPDATA%\io.github.clash-verge-rev.clash-verge-rev\profiles\Merge.yaml
+#   - 常见开启项: TUN 模式 + strict-route + IPv6 + Fake-IP DNS
+#
+# 使用步骤 (建议在 Clash Verge 界面操作以便自动热重载):
+#   1. 打开 Clash Verge -> 左侧「订阅 (Profiles)」
+#   2. 右键「全局扩展配置 (Global Merge)」->「编辑文件」
+#   3. 将下方 YAML 内容完整粘贴保存 -> 点击右上角刷新/重载配置。
+#   4. 必做: Clash Verge 2.6+ 由应用设置接管 tun.route-exclude-address（写在 Merge.yaml 会弹橙色提示并被丢弃！）。
+#      请点左下角「设置」->「虚拟网卡模式 (TUN)」右侧小齿轮 ->「路由排除地址」里填入:
+#      100.64.0.0/10
+#      fd7a:115c:a1e0::/48
+#      保存即可。
+#   5. 验证: 运行 `tailscale status` 正常在线，且本机代理浏览外网照常工作。
+# ==============================================================================
+
+profile:
+  store-selected: true
+
+dns:
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "time.*.com"
+    - "ntp.*.com"
+    - "+.market.xiaomi.com"
+    - "localhost.ptlogin2.qq.com"
+    - "*.msftncsi.com"
+    - "www.msftconnecttest.com"
+    - "*.ts.net"
+    - "login.tailscale.com"
+    - "controlplane.tailscale.com"
+  nameserver-policy:
+    "*.ts.net": "100.100.100.100"
+
+prepend-rules:
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR6,fd7a:115c:a1e0::/48,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,ts.net,DIRECT
